@@ -1,7 +1,16 @@
 baseurl = "https://www.darlinghq.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Darling"
 theme = "darlinghq"
+
+# content/index.html is intentionally a leaf bundle: the site publishes only the
+# home page, and the remaining content/ files are unpublished legacy material.
+ignoreLogs = ['warning-home-page-is-leaf-bundle']
+
+# The home page content file is raw HTML, which Hugo blocks by default since
+# v0.158. Our content is part of this repository, so allow it.
+[security]
+	allowContent = ['^text/html$', '^text/markdown$', '^text/asciidoc$', '^text/pandoc$', '^text/rst$']
 
 [[menu.main]]
 	name = "Install"
