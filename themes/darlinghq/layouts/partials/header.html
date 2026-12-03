@@ -3,7 +3,7 @@
 <!--[if IE 9 ]><html lang="en" class="ie ie9"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en-US"> <!--<![endif]-->
 <head>
-	<title>{{ .Site.Title }} | {{ if .IsHome }} macOS translation layer for Linux {{ else }} {{ .Title }} {{ end }}</title>
+	<title>{{ .Site.Title }} | {{ with .Title }}{{ . }}{{ else }}macOS translation layer for Linux{{ end }}</title>
 <meta name="description" content="Darling — macOS translation layer for Linux" />
 <meta charset="UTF-8" />
 <link rel="shortcut icon" href="/img/favicon.png">
