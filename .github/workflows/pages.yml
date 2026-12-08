@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  # Pull requests only build, to catch a broken site before it is merged.
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -34,16 +36,19 @@ jobs:
           echo "${RUNNER_TEMP}/hugo" >> "${GITHUB_PATH}"
 
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
 
       - name: Build
         run: hugo --gc
 
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: public
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
