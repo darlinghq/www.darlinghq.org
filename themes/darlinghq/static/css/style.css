@@ -256,6 +256,13 @@ ul.sponsors img {
 	transition: transform 0.2s;
 }
 
+ul.sponsors img.on-dark {
+	background: black;
+	padding: 10px 16px;
+	border-radius: 8px;
+	box-sizing: content-box;
+}
+
 ul.sponsors a:hover img {
 	transform: scale(1.05);
 }
