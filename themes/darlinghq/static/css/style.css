@@ -213,6 +213,60 @@ ul.faq a {
 	font-weight: normal;
 }
 
+h2.sponsors {
+	text-align: center;
+	margin: 60px 40px 20px;
+	font-size: 32px;
+}
+
+h2.sponsors i {
+	margin-right: 10px;
+}
+
+div.sponsors {
+	max-width: 800px;
+	margin: 0 auto 40px;
+	padding: 0 16px;
+	text-align: center;
+	font-size: 18px;
+}
+
+div.sponsors a {
+	color: black;
+}
+
+ul.sponsors {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 30px;
+	margin: 30px 0;
+	list-style: none;
+}
+
+ul.sponsors li {
+	display: block;
+}
+
+ul.sponsors img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	transition: transform 0.2s;
+}
+
+ul.sponsors img.on-dark {
+	background: black;
+	padding: 10px 16px;
+	border-radius: 8px;
+	box-sizing: content-box;
+}
+
+ul.sponsors a:hover img {
+	transform: scale(1.05);
+}
+
 @media (max-width: 780px) {
 	header {
 		flex-wrap: wrap;
