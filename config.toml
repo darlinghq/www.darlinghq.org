@@ -17,26 +17,30 @@ ignoreLogs = ['warning-home-page-is-leaf-bundle']
 	url = "https://docs.darlinghq.org/build-instructions.html"
 	weight = 1
 [[menu.main]]
+	name = "Nightly"
+	url = "https://downloads.darlinghq.org/#/nightly/"
+	weight = 2
+[[menu.main]]
 	name = "Docs"
 	url = "https://docs.darlinghq.org/"
-	weight = 2
+	weight = 3
 [[menu.main]]
 	name = "AppDB"
 	url = "https://appdb.darlinghq.org"
-	weight = 3
+	weight = 4
 [[menu.main]]
 	name = "Blog"
 	url = "https://blog.darlinghq.org"
-	weight = 4
+	weight = 5
 [[menu.main]]
 	name = "GitHub"
 	url = "https://github.com/darlinghq/darling"
-	weight = 5
+	weight = 6
 [[menu.main]]
 	name = "Donate"
 	url = "https://opencollective.com/darlinghq"
-	weight = 6
+	weight = 7
 [[menu.main]]
 	name = "Discord"
 	url = "https://discord.gg/XRD3mQA"
-	weight = 7
+	weight = 8
