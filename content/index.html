@@ -3,17 +3,47 @@ type = "index"
 +++
 
 <section class="hero">
-    <div class="intro">
-        <h1 id="title">Darling</h1>
-        <p class="lede">Darling is a translation layer that lets you run macOS software on Linux.</p>
-        <p class="actions">
-            <a class="button primary" href="https://docs.darlinghq.org/build-instructions.html">Install Darling</a>
-            <a class="button" href="https://appdb.darlinghq.org">See what runs</a>
-        </p>
-    </div>
+    <h1 id="title">Darling</h1>
+    <p class="lede">Darling is a free translation layer that runs macOS software on Linux, and the Classic Mac OS applications that came before it.</p>
+    <p class="actions">
+        <a class="button primary" href="https://docs.darlinghq.org/build-instructions.html">Install Darling</a>
+        <a class="button" href="https://appdb.darlinghq.org">See what runs</a>
+    </p>
+</section>
 
+<section class="eras" aria-labelledby="eras-title">
+    <h2 id="eras-title">Four decades of Mac software</h2>
+    <ol>
+        <li>
+            <p class="arch">68k</p>
+            <p class="years">1984–1996</p>
+            <p>Classic Mac OS applications, from System&nbsp;1 all the way to Mac&nbsp;OS&nbsp;9.</p>
+        </li>
+        <li>
+            <p class="arch">PowerPC</p>
+            <p class="years">1994–2006</p>
+            <p>32-bit Mac OS X programs from the 10.4 and 10.5 era.</p>
+        </li>
+        <li>
+            <p class="arch">Intel</p>
+            <p class="years">2006–2023</p>
+            <p>32- and 64-bit macOS programs, i386 and x86_64.</p>
+        </li>
+        <li>
+            <p class="arch">arm64</p>
+            <p class="years">2020–today</p>
+            <p>Programs built for the Macs of today.</p>
+        </li>
+    </ol>
+    <p class="note">Darling runs programs directly when they match your CPU, and emulates the rest.</p>
+</section>
+
+<section class="darwin">
+    <div class="text">
+        <h2>Darwin, underneath</h2>
+        <p>Open a Darling shell and you are in a Darwin system: Mach, dyld, launchd and the rest, built largely from the source code Apple publishes.</p>
+    </div>
     <div class="terminal" aria-label="Example: uname reports Linux, then Darwin inside darling shell">
-        <div class="titlebar" aria-hidden="true"><span></span><span></span><span></span></div>
 <pre>
 <span class="cwd">~</span> <span class="prompt">$</span> <span class="command">uname</span>
 <span class="output">Linux</span>
@@ -26,67 +56,64 @@ type = "index"
 
 <section class="features">
     <h2>Why Darling</h2>
-    <ul>
-        <li>
-            <p class="heading"><i class="fas fa-fighter-jet" aria-hidden="true"></i> Fast</p>
-            <p>Darling runs macOS software directly without hardware emulation when the binary matches the host CPU architecture. For binaries built for a different architecture, Darling uses a JIT compiler or interpreter.</p>
-        </li>
-        <li>
-            <p class="heading"><i class="fab fa-github" aria-hidden="true"></i> Free</p>
-            <p>Like Linux, Darling is free and open-source software. It is developed openly on GitHub and distributed under the GNU GPL license version 3.</p>
-        </li>
-        <li>
-            <p class="heading"><i class="fas fa-cogs" aria-hidden="true"></i> Compatible</p>
-            <p>Darling implements a complete Darwin environment. Mach, dyld, launchd — everything you'd expect.</p>
-            <p>It's not just Darwin, either: Darling also runs Classic Mac OS applications, from System&nbsp;1 all the way to Mac&nbsp;OS&nbsp;9.</p>
-        </li>
-        <li>
-            <p class="heading"><i class="fas fa-check" aria-hidden="true"></i> Easy to use</p>
-            <p>Darling does most of the setup for you. Sit back and enjoy using your favorite software.</p>
-        </li>
-        <li>
-            <p class="heading"><i class="fab fa-linux" aria-hidden="true"></i> Native</p>
-            <p>We aim to fully integrate apps running under Darling into the Linux desktop experience by making them look, feel and behave just like native Linux apps.</p>
-        </li>
-    </ul>
+    <dl>
+        <div>
+            <dt>Fast</dt>
+            <dd>Darling runs macOS software directly without hardware emulation when the binary matches the host CPU architecture. For binaries built for a different architecture, Darling uses a JIT compiler or interpreter.</dd>
+        </div>
+        <div>
+            <dt>Free</dt>
+            <dd>Like Linux, Darling is free and open-source software. It is developed openly on GitHub and distributed under the GNU GPL license version 3.</dd>
+        </div>
+        <div>
+            <dt>Compatible</dt>
+            <dd>Darling implements a complete Darwin environment. Mach, dyld, launchd — everything you'd expect. It's not just Darwin, either: Darling also runs Classic Mac OS applications, from System&nbsp;1 all the way to Mac&nbsp;OS&nbsp;9.</dd>
+        </div>
+        <div>
+            <dt>Easy to use</dt>
+            <dd>Darling does most of the setup for you. Sit back and enjoy using your favorite software.</dd>
+        </div>
+        <div>
+            <dt>Native</dt>
+            <dd>We aim to fully integrate apps running under Darling into the Linux desktop experience by making them look, feel and behave just like native Linux apps.</dd>
+        </div>
+    </dl>
 </section>
 
 <section class="faq">
     <h2>Questions</h2>
-    <ul>
-        <li>
-            <p class="heading">That sounds a lot like <a href="https://www.winehq.org/">Wine</a></p>
-            <p>And it is! Wine lets you run Windows software on Linux, and Darling does the same for macOS software.</p>
-        </li>
-        <li>
-            <p class="heading">Does it support GUI apps?</p>
-            <p>Yes! Many Carbon or AppKit-based applications may now run, and we keep working on improving compatibility. The macOS API surface is very large, so expect rough edges.</p>
-        </li>
-        <li>
-            <p class="heading">Does it violate Apple's EULA?</p>
-            <p>No! We only directly use those parts of Darwin that are released as fully free software.</p>
-        </li>
-        <li>
-            <p class="heading">Does the name Darling mean anything?</p>
-            <p>The name Darling is a combination of “Darwin” and “Linux”. Darwin is the core operating system macOS and iOS are based on.</p>
-        </li>
-        <li>
-            <p class="heading">Can I run Darling on Windows using WSL?</p>
-            <p>With WSL 2, yes! See <a href="https://docs.darlinghq.org/wsl-build.html">the documentation</a> for more details.</p>
-        </li>
-        <li>
-            <p class="heading">Do you know about <a href="https://opensource.apple.com/">opensource.apple.com</a>, GNUstep, The Cocotron and other projects?</p>
-            <p>We do, and in fact, Darling is largely based on the original Darwin source code published by Apple. We use The Cocotron as a basis for our Cocoa implementation, along with the <a href="https://github.com/apportable/Foundation">Apportable Foundation</a> and various bits of GNUstep.</p>
-        </li>
-        <li>
-            <p class="heading">Do you have plans for supporting iOS apps?</p>
-            <p>Yes, in the long run, we'd like to be able to run iOS apps on ARM devices (like most Android phones). A significant challenge here would be to write our own implementation of UIKit. Come talk to us if you're interested in working on this!</p>
-        </li>
-        <li>
-            <p class="heading">How do I contribute?</p>
-            <p>Start by reading the <a href="https://docs.darlinghq.org">documentation</a> and <a href="https://blog.darlinghq.org">our blog</a> to get familiar with Darling internals. Then, come and join us <a href="https://github.com/darlinghq/darling">on GitHub</a>. It's great if you have experience in developing for macOS or iOS, but it's absolutely not required to start contributing.</p>
-        </li>
-    </ul>
+    <details>
+        <summary>That sounds a lot like Wine</summary>
+        <p>And it is! <a href="https://www.winehq.org/">Wine</a> lets you run Windows software on Linux, and Darling does the same for macOS software.</p>
+    </details>
+    <details>
+        <summary>Does it support GUI apps?</summary>
+        <p>Yes! Many Carbon or AppKit-based applications may now run, and we keep working on improving compatibility. The macOS API surface is very large, so expect rough edges.</p>
+    </details>
+    <details>
+        <summary>Does it violate Apple's EULA?</summary>
+        <p>No! We only directly use those parts of Darwin that are released as fully free software.</p>
+    </details>
+    <details>
+        <summary>Does the name Darling mean anything?</summary>
+        <p>The name Darling is a combination of “Darwin” and “Linux”. Darwin is the core operating system macOS and iOS are based on.</p>
+    </details>
+    <details>
+        <summary>Can I run Darling on Windows using WSL?</summary>
+        <p>With WSL 2, yes! See <a href="https://docs.darlinghq.org/wsl-build.html">the documentation</a> for more details.</p>
+    </details>
+    <details>
+        <summary>Do you know about opensource.apple.com, GNUstep, The Cocotron and other projects?</summary>
+        <p>We do, and in fact, Darling is largely based on the original Darwin source code published by Apple at <a href="https://opensource.apple.com/">opensource.apple.com</a>. We use The Cocotron as a basis for our Cocoa implementation, along with the <a href="https://github.com/apportable/Foundation">Apportable Foundation</a> and various bits of GNUstep.</p>
+    </details>
+    <details>
+        <summary>Do you have plans for supporting iOS apps?</summary>
+        <p>Yes, in the long run, we'd like to be able to run iOS apps on ARM devices (like most Android phones). A significant challenge here would be to write our own implementation of UIKit. Come talk to us if you're interested in working on this!</p>
+    </details>
+    <details>
+        <summary>How do I contribute?</summary>
+        <p>Start by reading the <a href="https://docs.darlinghq.org">documentation</a> and <a href="https://blog.darlinghq.org">our blog</a> to get familiar with Darling internals. Then, come and join us <a href="https://github.com/darlinghq/darling">on GitHub</a>. It's great if you have experience in developing for macOS or iOS, but it's absolutely not required to start contributing.</p>
+    </details>
 </section>
 
 <section class="sponsors">
