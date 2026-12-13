@@ -3,9 +3,48 @@
 
 <footer role="contentinfo">
 	<div class="container">
+		<div class="peek" aria-hidden="true"><img src="/img/darling-logo.svg" alt="" width="140" height="148" /></div>
 		<p>&copy; 2012&ndash;2026 Darling developers</p>
 	</div>
 </footer>
+
+<!-- Duotone filters for the mascot: grayscale, then dark to light mapped onto two indigo tints -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<defs>
+		<filter id="duotone-soft" color-interpolation-filters="sRGB">
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncR type="table" tableValues="0.812 0.969" />
+				<feFuncG type="table" tableValues="0.800 0.953" />
+				<feFuncB type="table" tableValues="0.941 0.992" />
+			</feComponentTransfer>
+		</filter>
+		<filter id="duotone" color-interpolation-filters="sRGB">
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncR type="table" tableValues="0.604 0.937" />
+				<feFuncG type="table" tableValues="0.612 0.918" />
+				<feFuncB type="table" tableValues="0.878 0.980" />
+			</feComponentTransfer>
+		</filter>
+		<filter id="duotone-soft-dark" color-interpolation-filters="sRGB">
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncR type="table" tableValues="0.086 0.149" />
+				<feFuncG type="table" tableValues="0.086 0.153" />
+				<feFuncB type="table" tableValues="0.118 0.247" />
+			</feComponentTransfer>
+		</filter>
+		<filter id="duotone-dark" color-interpolation-filters="sRGB">
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncR type="table" tableValues="0.086 0.204" />
+				<feFuncG type="table" tableValues="0.086 0.212" />
+				<feFuncB type="table" tableValues="0.118 0.353" />
+			</feComponentTransfer>
+		</filter>
+	</defs>
+</svg>
 
 </body>
 </html>

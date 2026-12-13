@@ -4,6 +4,9 @@
 	Colours follow the palette of appdb.darlinghq.org (Material 3, indigo),
 	so www, AppDB and Downloads read as one family. Light and dark follow
 	the visitor's system setting, like downloads.darlinghq.org does.
+
+	The page is typographic: a large monospace wordmark, and a timeline of
+	the four Mac CPU families Darling runs software from.
 */
 
 :root {
@@ -17,11 +20,19 @@
 	--bar: #5054b3;
 	--bar-hover: #3f4396;
 
-	--term-bg: #1b1b21;
-	--term-bar: #2a2930;
+	/* The timeline, oldest to newest: lighter to darker indigo */
+	--era-1: #c0c1ff;
+	--era-2: #9a9cf0;
+	--era-3: #6f73d0;
+	--era-4: #383b9a;
+
+	--panel-bg: #1b1b21;
+	--panel-text: #e4e1ea;
+	--panel-muted: #b9b7c6;
+	--panel-border: transparent;
 
 	--sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	--mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,8 +47,13 @@
 		--bar: #2c2e75;
 		--bar-hover: #383b9a;
 
-		--term-bg: #0e0e13;
-		--term-bar: #24232b;
+		--era-1: #383b9a;
+		--era-2: #5054b3;
+		--era-3: #8f92e6;
+		--era-4: #c0c1ff;
+
+		--panel-bg: #0e0e13;
+		--panel-border: #34333d;
 	}
 }
 
@@ -45,19 +61,23 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
+	/* Set on html too: otherwise body's overflow is applied to the window, not to body */
+	overflow-x: clip;
 	background: var(--bg);
 }
 
 body {
 	margin: 0;
+	/* The hero mascot hangs off the right edge of the window */
+	overflow-x: clip;
 	color: var(--text);
 	font: 17px/1.6 var(--sans);
 }
 
 a { color: var(--primary); }
 
-h1, h2, p, ul, pre { margin: 0; }
-ul { padding: 0; list-style: none; }
+h1, h2, p, ul, ol, dl, dd, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 
 :focus-visible {
 	outline: 2px solid var(--primary);
@@ -106,7 +126,7 @@ nav ul {
 nav a {
 	display: block;
 	padding: 6px 12px;
-	border-radius: 999px;
+	border-radius: 6px;
 	color: #fff;
 	font-size: 15px;
 	font-weight: 500;
@@ -124,11 +144,12 @@ nav a:focus-visible { outline-color: #fff; }
 	padding: 0 20px;
 }
 
-article { padding-bottom: 32px; }
+article { padding-bottom: 120px; }
 
-section { margin-top: 96px; }
+section { margin-top: 112px; }
 
-section > h2 {
+section > h2,
+.darwin h2 {
 	font-size: 28px;
 	line-height: 1.25;
 	font-weight: 650;
@@ -136,44 +157,91 @@ section > h2 {
 	margin-bottom: 32px;
 }
 
-/* Hero */
+/* Hero: the wordmark is the image */
 
 .hero {
 	margin-top: 0;
-	padding: 88px 0 24px;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
-	gap: 48px;
-	align-items: center;
+	padding-top: 96px;
+	text-align: center;
+}
+
+/* The mascot, as an indigo duotone stamp behind the wordmark (see the filters in footer.html) */
+
+.hero {
+	position: relative;
+	isolation: isolate;
+}
+
+.hero .mascot {
+	position: absolute;
+	z-index: -1;
+	top: 24px;
+	left: calc(50% + 340px);
+	width: 460px;
+	height: auto;
+	transform: rotate(14deg);
+	filter: url(#duotone-soft);
+	pointer-events: none;
+	user-select: none;
+}
+
+/* A small one looks over the footer line */
+
+footer { position: relative; }
+
+footer .peek {
+	position: absolute;
+	bottom: 100%;
+	left: max(20px, calc(50% - 530px));
+	width: 140px;
+	height: 88px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+footer .peek img {
+	display: block;
+	margin-top: 8px;
+	transform: rotate(-8deg);
+	filter: url(#duotone);
+}
+
+@media (prefers-color-scheme: dark) {
+	.hero .mascot { filter: url(#duotone-soft-dark); }
+	footer .peek img { filter: url(#duotone-dark); }
 }
 
 .hero h1 {
-	font-size: 76px;
-	line-height: 1;
-	font-weight: 700;
-	letter-spacing: -0.045em;
+	font-family: var(--mono);
+	font-weight: 800;
+	font-size: clamp(72px, 15vw, 172px);
+	line-height: 0.95;
+	letter-spacing: -0.06em;
+	/* The monospace letters carry their own side bearing; pull it in so the word looks centred */
+	margin-right: -0.06em;
 }
 
 .hero .lede {
-	margin-top: 20px;
-	max-width: 30ch;
-	font-size: 24px;
-	line-height: 1.4;
+	margin: 28px auto 0;
+	max-width: 34ch;
+	font-size: 22px;
+	line-height: 1.45;
 	color: var(--muted);
 }
 
 .hero .actions {
-	margin-top: 32px;
+	margin-top: 36px;
 	display: flex;
+	justify-content: center;
 	flex-wrap: wrap;
 	gap: 12px;
 }
 
 .button {
 	display: inline-block;
-	padding: 10px 22px;
+	padding: 11px 22px;
 	border: 1px solid var(--border);
-	border-radius: 999px;
+	border-radius: 8px;
 	color: var(--primary);
 	font-size: 16px;
 	font-weight: 600;
@@ -190,92 +258,142 @@ section > h2 {
 
 .button.primary:hover { filter: brightness(1.1); }
 
-/* The terminal is the one loud thing on the page */
+/* The timeline of Mac CPU families */
 
-.terminal {
-	background: var(--term-bg);
+.eras { margin-top: 104px; }
+
+.eras h2 { text-align: center; }
+
+.eras ol {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	border: 1px solid var(--border);
 	border-radius: 12px;
 	overflow: hidden;
-	box-shadow: 0 24px 48px -16px rgba(32, 32, 131, 0.45);
 }
 
-.terminal .titlebar {
-	display: flex;
-	gap: 8px;
-	padding: 12px 14px;
-	background: var(--term-bar);
+.eras li {
+	padding: 28px 24px 30px;
+	border-top: 8px solid var(--era-1);
 }
 
-.terminal .titlebar span {
-	width: 12px;
-	height: 12px;
-	border-radius: 50%;
-	background: #ff5f57;
+.eras li + li { border-left: 1px solid var(--border); }
+.eras li:nth-child(2) { border-top-color: var(--era-2); }
+.eras li:nth-child(3) { border-top-color: var(--era-3); }
+.eras li:nth-child(4) { border-top-color: var(--era-4); }
+
+.eras .arch {
+	font-family: var(--mono);
+	font-weight: 800;
+	font-size: 30px;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
 }
 
-.terminal .titlebar span:nth-child(2) { background: #febc2e; }
-.terminal .titlebar span:nth-child(3) { background: #28c840; }
+.eras .years {
+	font-family: var(--mono);
+	font-weight: 500;
+	font-size: 15px;
+	color: var(--muted);
+	margin: 4px 0 16px;
+}
+
+.eras li p:last-child { color: var(--muted); }
+
+.eras .note {
+	margin-top: 16px;
+	text-align: center;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+/* Darwin, with the terminal */
+
+.darwin {
+	background: var(--panel-bg);
+	color: var(--panel-text);
+	border-radius: 16px;
+	border: 1px solid var(--panel-border);
+	padding: 48px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: 48px;
+	align-items: center;
+}
+
+.darwin h2 { margin-bottom: 16px; }
+
+.darwin .text p { color: var(--panel-muted); }
 
 .terminal pre {
-	padding: 4px 24px 24px;
-	color: #e4e1ea;
-	font: 500 19px/1.7 var(--mono);
+	font: 500 20px/1.75 var(--mono);
+	color: var(--panel-text);
 	overflow-x: auto;
 }
 
 .terminal .cwd { color: #8fb4ff; }
 .terminal .prompt { color: #8a8896; }
 .terminal .command { color: #d4a8ff; }
-.terminal .output { color: #e4e1ea; }
 
-/* Features: name on the left, explanation on the right */
+/* Features */
 
-.features li {
+.features dl {
 	display: grid;
-	grid-template-columns: 240px minmax(0, 62ch);
-	gap: 8px 32px;
-	padding: 28px 0;
-	border-top: 1px solid var(--border);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px 48px;
 }
 
-.features li:last-child { border-bottom: 1px solid var(--border); }
-
-.features .heading {
-	grid-row: span 2;
+.features dt {
+	font-family: var(--mono);
+	font-weight: 800;
 	font-size: 20px;
-	font-weight: 650;
+	letter-spacing: -0.02em;
+	color: var(--primary);
+	margin-bottom: 8px;
 }
 
-.features .heading i {
-	width: 1.6em;
+.features dd { color: var(--muted); }
+
+.features code {
+	font: 500 0.92em var(--mono);
+	color: var(--text);
+}
+
+/* FAQ: questions open on click */
+
+.faq { max-width: 780px; }
+
+.faq details { border-top: 1px solid var(--border); }
+.faq details:last-of-type { border-bottom: 1px solid var(--border); }
+
+.faq summary {
+	list-style: none;
+	cursor: pointer;
+	padding: 18px 40px 18px 0;
+	position: relative;
+	font-weight: 600;
+	font-size: 18px;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+	content: "+";
+	position: absolute;
+	right: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+	font: 500 24px/1 var(--mono);
 	color: var(--primary);
 }
 
-.features li p:not(.heading) { color: var(--muted); }
+.faq details[open] summary::after { content: "−"; }
 
-/* FAQ */
+.faq summary:hover { color: var(--primary); }
 
-.faq ul {
-	background: var(--surface);
-	border-radius: 16px;
-	padding: 40px 40px 4px;
-	columns: 2;
-	column-gap: 56px;
-}
-
-.faq li {
-	break-inside: avoid;
-	padding-bottom: 36px;
-}
-
-.faq .heading {
-	font-weight: 650;
-	margin-bottom: 6px;
-}
-
-.faq li p:not(.heading) {
+.faq details p {
+	padding: 0 40px 22px 0;
 	color: var(--muted);
-	font-size: 16px;
 }
 
 /* Sponsors */
@@ -326,26 +444,37 @@ footer .container { padding-top: 24px; padding-bottom: 32px; }
 
 /* Narrow screens */
 
-@media (max-width: 860px) {
-	.hero {
+@media (max-width: 960px) {
+	.eras ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.eras li + li { border-left: 0; }
+	.eras li:nth-child(even) { border-left: 1px solid var(--border); }
+
+	.darwin {
 		grid-template-columns: minmax(0, 1fr);
-		padding-top: 56px;
-		gap: 40px;
+		padding: 36px 28px;
+		gap: 28px;
 	}
-	.hero h1 { font-size: 56px; }
-	.hero .lede { font-size: 20px; }
+
+	.features dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+	.hero .mascot { left: calc(50% + 230px); top: 40px; width: 300px; }
+}
+
+@media (max-width: 600px) {
+	.hero { padding-top: 64px; }
+	.hero .mascot { left: calc(50% + 105px); top: 8px; width: 200px; }
+	.hero .lede { font-size: 19px; }
+
+	section { margin-top: 80px; }
+
+	.eras ol { grid-template-columns: minmax(0, 1fr); }
+	.eras li:nth-child(even) { border-left: 0; }
+
 	.terminal pre { font-size: 16px; }
 
-	section { margin-top: 72px; }
-
-	.features li { grid-template-columns: minmax(0, 1fr); }
-	.features .heading { grid-row: auto; }
-
-	.faq ul {
-		columns: 1;
-		padding: 28px 24px 0;
-	}
-	.faq li { padding-bottom: 28px; }
+	.features dl { grid-template-columns: minmax(0, 1fr); }
 
 	header .bar { padding-top: 12px; padding-bottom: 12px; }
 	nav ul { margin: 0 -12px; }
