@@ -354,6 +354,11 @@ footer .peek img {
 
 .features dd { color: var(--muted); }
 
+.features code {
+	font: 500 0.92em var(--mono);
+	color: var(--text);
+}
+
 /* FAQ: questions open on click */
 
 .faq { max-width: 780px; }
