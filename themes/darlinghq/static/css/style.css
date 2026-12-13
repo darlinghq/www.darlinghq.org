@@ -1,358 +1,352 @@
 /*
+	Darling website theme.
 
-	Theme Name: Darling
-	Author: Lubos Dolezel
-	Website: http://www.darlinghq.org
-	Version: 1.0
-	Description: Darling website theme.
-	
-	CONTENTS
-	-------------
-	- Global resets
-	- Global typography & layout rules
-	- Page styles
-	- Post styles 
-	- General bits 
-	
-	- Media queries
-	
+	Colours follow the palette of appdb.darlinghq.org (Material 3, indigo),
+	so www, AppDB and Downloads read as one family. Light and dark follow
+	the visitor's system setting, like downloads.darlinghq.org does.
 */
 
-/* 01 START : Global reset styles */
-html,body,div,span,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,abbr,address,cite,code,del,dfn,em,img,ins,kbd,q,samp,small,strong,sub,sup,var,b,i,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,dialog,figure,footer,header,hgroup,menu,nav,section,time,mark,audio,video{margin:0;padding:0;border:0;outline:0;vertical-align:baseline;background:transparent}article,aside,dialog,figure,footer,header,hgroup,nav,section{display:block}nav ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}a{margin:0;padding:0;border:0;vertical-align:baseline;background:transparent}ins,mark{background:#333;color:#fff;text-decoration:none}mark{padding:0 .2em;}del{text-decoration:line-through}abbr[title],dfn[title]{border-bottom:1px dotted #000;cursor:help}table{border-collapse:collapse;border-spacing:0}hr{display:block;height:1px;border:0;border-top:1px solid #ccc;margin:1em 0;padding:0}::-moz-selection,::-webkit-selection,::selection {text-shadow:none;background:#333;color:#fff;}.cf:before,.cf:after{content:"";display:table;}.cf:after{clear:both;}.cf{zoom:1;}[type=submit]{cursor:pointer;}
-/* 01 END : Global reset styles */
+:root {
+	--bg: #fcf8ff;
+	--surface: #f3effa;
+	--text: #1b1b21;
+	--muted: #464652;
+	--border: #dcd9e6;
+	--primary: #5054b3;
+	--on-primary: #ffffff;
+	--bar: #5054b3;
+	--bar-hover: #3f4396;
 
-/* START : Global rules */
-* { 
-	-webkit-box-sizing:  border-box; 
-	-moz-box-sizing: border-box; 
-	box-sizing:  border-box; 
+	--term-bg: #1b1b21;
+	--term-bar: #2a2930;
+
+	--sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #131319;
+		--surface: #1c1c23;
+		--text: #e4e1ea;
+		--muted: #c1bfcc;
+		--border: #34333d;
+		--primary: #c0c1ff;
+		--on-primary: #202083;
+		--bar: #2c2e75;
+		--bar-hover: #383b9a;
+
+		--term-bg: #0e0e13;
+		--term-bar: #24232b;
+	}
+}
+
+* { box-sizing: border-box; }
+
 html {
-	font-size: 100%; /* Set a 16px base size */
-	min-height: 100%;
-	background: linear-gradient(156deg, rgb(245, 245, 245), rgb(135, 167, 255) 100%);
-	font-family: 'Open Sans', sans-serif;
+	-webkit-text-size-adjust: 100%;
+	background: var(--bg);
 }
 
 body {
-	margin: 0 auto;
-	font-size: 16px;
-	font-size: 1rem;
-	line-height: 1.5;
+	margin: 0;
+	color: var(--text);
+	font: 17px/1.6 var(--sans);
 }
+
+a { color: var(--primary); }
+
+h1, h2, p, ul, pre { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* Top bar: the same indigo bar as AppDB */
 
 header {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+	background: var(--bar);
+	color: #fff;
 }
 
-#logo-row {
-	margin: 20px;
+header .bar {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0 20px;
 	display: flex;
-	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	flex-wrap: wrap;
+	min-height: 64px;
 }
 
-.logo {
-	background-image: url(/img/darling-header-logo.png);
-	background-repeat: no-repeat;
-	height: 80px;
-	display: inline-block;
-	padding: 0 40px 0 75px;
+header .logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: inherit;
 	text-decoration: none;
-	font-size: 25px;
-	font-family: Bitter, sans-serif;
-	line-height: 80px;
-	color: black;
-	text-shadow: 0px 0px 5px rgba(120, 120, 120, 1);
+	font-size: 20px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
 }
 
-header .desc {
-	font-style: italic;
+header .logo img { display: block; }
+
+nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
 }
+
+nav a {
+	display: block;
+	padding: 6px 12px;
+	border-radius: 999px;
+	color: #fff;
+	font-size: 15px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+nav a:hover { background: var(--bar-hover); }
+nav a:focus-visible { outline-color: #fff; }
+
+/* Page */
 
 .container {
 	max-width: 1100px;
-	margin: 0px auto;
+	margin: 0 auto;
+	padding: 0 20px;
 }
 
-article {
-	padding: 3ex 0;
+article { padding-bottom: 32px; }
+
+section { margin-top: 96px; }
+
+section > h2 {
+	font-size: 28px;
+	line-height: 1.25;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	margin-bottom: 32px;
 }
 
-aside.comments { display: none; }
+/* Hero */
 
-nav ul {
-	font-size: 20px;
-	display: flex;
-	flex-direction: row;
+.hero {
+	margin-top: 0;
+	padding: 88px 0 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+	gap: 48px;
+	align-items: center;
 }
 
-nav ul li {
-	display: block;
+.hero h1 {
+	font-size: 76px;
+	line-height: 1;
+	font-weight: 700;
+	letter-spacing: -0.045em;
 }
 
-nav ul li a {
-	display: block;
-	color: white;
-	text-decoration: none;
-	padding: 20px;
-	font-weight: bold;
-	line-height: 40px;
-	text-shadow: 0px 0px 6px rgb(70, 70, 70);
-	transition: all 0.5s;
-}
-
-nav ul li:hover a {
-	background: blue;
-	text-shadow: none;
-}
-
-footer {
-	padding: 3ex;
-	text-align: right;
-}
-	
-pre {
-	background-color: #eee;
-	padding: 5px;
-}
-
-code, pre {
-    font-family: Inconsolata, monospace;
-}
-
-pre.terminal-box {
-	background: black;
-	max-width: 400px;
-	border-radius: 10px;
-	margin: 40px auto;
-	padding: 20px;
-	color: white;
-	font-size: 20px;
-	font-weight: bold;
-	box-shadow: 0px 0px 20px 5px black;
-}
-
-pre.terminal-box .cwd {
-	color: blue;
-}
-
-pre.terminal-box .prompt {
-	color: gray;
-}
-
-pre.terminal-box .command {
-	color: #9c27b0;
-}
-
-.intro {
-	max-width: 800px;
-	margin: 70px auto;
-	font-size: 20px;
-	text-align: center;
-}
-
-.intro #title {
-	font-size: 50px;
-	font-weight: normal;
-	margin-bottom: 5px;
-}
-
-ul.features li {
-    display: block;
-    padding: 40px;
-    color: white;
-    font-size: 18px;
-}
-
-ul.features li:nth-child(odd) {
-	background: #2b2b2b;
-}
-
-ul.features li:nth-child(even) {
-	background: #3f51b5;
-}
-
-ul.features p.heading {
-	font-weight: bold;
+.hero .lede {
+	margin-top: 20px;
+	max-width: 30ch;
 	font-size: 24px;
-	margin-bottom: 20px;
+	line-height: 1.4;
+	color: var(--muted);
 }
 
-ul.features p.heading i {
-	margin-right: 10px;
+.hero .actions {
+	margin-top: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
 }
 
-h2.faq {
+.button {
+	display: inline-block;
+	padding: 10px 22px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	color: var(--primary);
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.button:hover { background: var(--surface); }
+
+.button.primary {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: var(--on-primary);
+}
+
+.button.primary:hover { filter: brightness(1.1); }
+
+/* The terminal is the one loud thing on the page */
+
+.terminal {
+	background: var(--term-bg);
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 24px 48px -16px rgba(32, 32, 131, 0.45);
+}
+
+.terminal .titlebar {
+	display: flex;
+	gap: 8px;
+	padding: 12px 14px;
+	background: var(--term-bar);
+}
+
+.terminal .titlebar span {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: #ff5f57;
+}
+
+.terminal .titlebar span:nth-child(2) { background: #febc2e; }
+.terminal .titlebar span:nth-child(3) { background: #28c840; }
+
+.terminal pre {
+	padding: 4px 24px 24px;
+	color: #e4e1ea;
+	font: 500 19px/1.7 var(--mono);
+	overflow-x: auto;
+}
+
+.terminal .cwd { color: #8fb4ff; }
+.terminal .prompt { color: #8a8896; }
+.terminal .command { color: #d4a8ff; }
+.terminal .output { color: #e4e1ea; }
+
+/* Features: name on the left, explanation on the right */
+
+.features li {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 62ch);
+	gap: 8px 32px;
+	padding: 28px 0;
+	border-top: 1px solid var(--border);
+}
+
+.features li:last-child { border-bottom: 1px solid var(--border); }
+
+.features .heading {
+	grid-row: span 2;
+	font-size: 20px;
+	font-weight: 650;
+}
+
+.features .heading i {
+	width: 1.6em;
+	color: var(--primary);
+}
+
+.features li p:not(.heading) { color: var(--muted); }
+
+/* FAQ */
+
+.faq ul {
+	background: var(--surface);
+	border-radius: 16px;
+	padding: 40px 40px 4px;
+	columns: 2;
+	column-gap: 56px;
+}
+
+.faq li {
+	break-inside: avoid;
+	padding-bottom: 36px;
+}
+
+.faq .heading {
+	font-weight: 650;
+	margin-bottom: 6px;
+}
+
+.faq li p:not(.heading) {
+	color: var(--muted);
+	font-size: 16px;
+}
+
+/* Sponsors */
+
+.sponsors {
 	text-align: center;
-	margin: 50px;
-	font-size: 100px;
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
 }
 
-ul.faq li {
-    display: block;
-    margin: 40px;
-    font-size: 18px;
+.sponsors .note {
+	color: var(--muted);
+	font-size: 16px;
 }
 
-ul.faq p.heading {
-	font-weight: bold;
-	margin-bottom: 20px;
-}
-
-ul.faq p.heading i {
-	margin-right: 10px;
-}
-
-ul.faq a {
-	color: black;
-	font-weight: normal;
-}
-
-h2.sponsors {
-	text-align: center;
-	margin: 60px 40px 20px;
-	font-size: 32px;
-}
-
-h2.sponsors i {
-	margin-right: 10px;
-}
-
-div.sponsors {
-	max-width: 800px;
-	margin: 0 auto 40px;
-	padding: 0 16px;
-	text-align: center;
-	font-size: 18px;
-}
-
-div.sponsors a {
-	color: black;
-}
-
-ul.sponsors {
+.sponsors ul {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	align-items: center;
 	gap: 30px;
-	margin: 30px 0;
-	list-style: none;
+	margin: 28px 0;
 }
 
-ul.sponsors li {
-	display: block;
-}
-
-ul.sponsors img {
+.sponsors img {
 	display: block;
 	max-width: 100%;
 	height: auto;
-	transition: transform 0.2s;
 }
 
-ul.sponsors img.on-dark {
+.sponsors img.on-dark {
 	background: black;
 	padding: 10px 16px;
 	border-radius: 8px;
 	box-sizing: content-box;
 }
 
-ul.sponsors a:hover img {
-	transform: scale(1.05);
+/* Footer */
+
+footer {
+	border-top: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 14px;
 }
 
-@media (max-width: 780px) {
-	header {
-		flex-wrap: wrap;
+footer .container { padding-top: 24px; padding-bottom: 32px; }
+
+/* Narrow screens */
+
+@media (max-width: 860px) {
+	.hero {
+		grid-template-columns: minmax(0, 1fr);
+		padding-top: 56px;
+		gap: 40px;
 	}
-	nav ul {
-		flex-direction: column;
-		align-items: flex-end;
+	.hero h1 { font-size: 56px; }
+	.hero .lede { font-size: 20px; }
+	.terminal pre { font-size: 16px; }
+
+	section { margin-top: 72px; }
+
+	.features li { grid-template-columns: minmax(0, 1fr); }
+	.features .heading { grid-row: auto; }
+
+	.faq ul {
+		columns: 1;
+		padding: 28px 24px 0;
 	}
-	nav ul li a {
-		padding: 5px 20px;
-	}
-	nav {
-		background: rgb(135, 167, 255);
-                width: 100%;
-	}
-	nav::before {
-		display: block;
-		font-family: "Font Awesome 5 Free";
-		font-weight: 900;
-		content: "\f0c9";
-		font-size: 30px;
-		text-align: right;
-		padding: 20px;
-		line-height: 1;
-	}
-}
+	.faq li { padding-bottom: 28px; }
 
-
-/* END : Global rules */
-
-
-
-/* START : Page styles */
-
-/* END : Page styles */
-
-
-
-/* START : Post styles */
-
-/* END : Post styles */
-
-
-
-/* START : General bits */
-
-/* END : General bits */
-
-
-/* START : Media Queries */
-
-	/* I've added some arbitrary breakpoints to get you started, you don't have to use these - you can remove, edit or add to them however you like. They're just a guide. */
-
-/* 480px equivalent breakpoint */
-/*@media only screen and (min-width: 30em) { 
-}*/
-
-/* 600px equivalent breakpoint */
-/*@media only screen and (min-width: 37.5em) { 
-}*/
-
-/* 768px equivalent breakpoint */
-/*@media only screen and (min-width: 48em) { 
-.alignleft,
-.alignright {
-	float: left;
-	display: inline;	
-	}
-
-	.alignright {
-		float: right;
-	}
-}*/
-
-/* 1024px equivalent breakpoint */
-/*@media only screen and (min-width: 64em) { 
-}*/
-
-/* 1260px equivalent breakpoint */
-/*@media only screen and (min-width: 78.75em) { 
-}*/
-/* END : Media Queries */
-
-
-/* PRINT STYLES */
-
-@media print {
-	/* If you're going to have a print stylesheet, now's the time */
+	header .bar { padding-top: 12px; padding-bottom: 12px; }
+	nav ul { margin: 0 -12px; }
 }
