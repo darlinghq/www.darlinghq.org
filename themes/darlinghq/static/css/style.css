@@ -317,7 +317,9 @@ footer .peek img {
 .eras .cousin > p { color: var(--muted); }
 
 .eras .note {
-	margin-top: 16px;
+	margin: 16px auto 0;
+	max-width: 780px;
+	text-wrap: balance;
 	text-align: center;
 	color: var(--muted);
 	font-size: 15px;
