@@ -36,6 +36,13 @@ type = "index"
             <p>macOS programs for Apple's own processors, built since 2020.</p>
         </li>
     </ol>
+    <div class="cousin">
+        <div>
+            <p class="arch">Apple IIgs</p>
+            <p class="years">1986–1992</p>
+        </div>
+        <p>Not a Mac, but its Toolbox is a close relative of the Macintosh one. Darling also runs well-behaved GS/OS applications, built for the 16-bit 65C816 processor.</p>
+    </div>
     <p class="note">Darling runs programs directly when they match your CPU, and emulates the rest.</p>
 </section>
 
@@ -68,7 +75,7 @@ type = "index"
         </div>
         <div>
             <dt>Compatible</dt>
-            <dd>Darling implements a complete Darwin environment. Mach, dyld, launchd — everything you'd expect. It's not just Darwin, either: Darling also runs Classic Mac OS applications, from System&nbsp;1 all the way to Mac&nbsp;OS&nbsp;9.</dd>
+            <dd>Darling implements a complete Darwin environment. Mach, dyld, launchd — everything you'd expect. It's not just Darwin, either: Darling also runs Classic Mac OS applications, from System&nbsp;1 all the way to Mac&nbsp;OS&nbsp;9, and well-behaved Apple&nbsp;IIgs applications.</dd>
         </div>
         <div>
             <dt>Easy to use</dt>
@@ -90,6 +97,10 @@ type = "index"
     <details>
         <summary>Does it support GUI apps?</summary>
         <p>Yes! Many Carbon or AppKit-based applications may now run, and we keep working on improving compatibility. The macOS API surface is very large, so expect rough edges.</p>
+    </details>
+    <details>
+        <summary>Which Apple IIgs programs can it run?</summary>
+        <p>The well-behaved ones: applications that run under GS/OS and use the Apple IIgs Toolbox. You don't need an Apple ROM or a copy of GS/OS. Programs that take over the whole machine, disks that start by themselves and 8-bit Apple II software won't run. This support is new and incomplete, so expect gaps. See <a href="https://docs.darlinghq.org/running-software/apple-iigs.html">the documentation</a> for more details.</p>
     </details>
     <details>
         <summary>Does it violate Apple's EULA?</summary>

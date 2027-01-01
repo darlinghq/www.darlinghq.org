@@ -300,6 +300,22 @@ footer .peek img {
 
 .eras li p:last-child { color: var(--muted); }
 
+/* The Apple IIgs: not a Mac, so it sits below the timeline */
+.eras .cousin {
+	margin-top: 16px;
+	padding: 24px;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 12px 40px;
+	align-items: center;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+}
+
+.eras .cousin .arch { font-size: 24px; }
+.eras .cousin .years { margin-bottom: 0; }
+.eras .cousin > p { color: var(--muted); }
+
 .eras .note {
 	margin-top: 16px;
 	text-align: center;
@@ -471,6 +487,7 @@ footer .container { padding-top: 24px; padding-bottom: 32px; }
 
 	.eras ol { grid-template-columns: minmax(0, 1fr); }
 	.eras li:nth-child(even) { border-left: 0; }
+	.eras .cousin { grid-template-columns: minmax(0, 1fr); }
 
 	.terminal pre { font-size: 16px; }
 
